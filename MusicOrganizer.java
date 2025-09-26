@@ -10,13 +10,21 @@ public class MusicOrganizer
 {
     // An ArrayList for storing the file names of music files.
     private ArrayList<String> files;
-        
+    private ArrayList<Book> library;
+    private MusicTrack tracks;
+    private ArrayList<BomboClass> cs101;
+    private String favouriteTrack;
+    private ArrayList<String> dates;
+    
     /**
      * Create a MusicOrganizer
      */
     public MusicOrganizer()
     {
         files = new ArrayList<>();
+        library = new ArrayList<>();
+        tracks = new MusicTrack();
+        cs101 = new ArrayList<>();
     }
     
     /**
@@ -47,6 +55,25 @@ public class MusicOrganizer
             String filename = files.get(index);
             System.out.println(filename);
         }
+    }
+    
+    public void addFavouriteTrack(String favouriteTrack)
+    {
+        files.add(favouriteTrack);
+    }
+    
+    public void listFifthFile()
+    {
+        if(files.size() > 4) {
+            System.out.println(files.get(4));
+        } else {
+            System.out.println("There are fewer than 5 files");
+        }
+    }
+    
+    public void remove3rd(int index)
+    {
+        dates.remove(2);
     }
     
     /**
